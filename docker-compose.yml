@@ -1,5 +1,6 @@
 services:
   crop-sanse-app:
+    container_name: crop-sanse
     build:
       context: .
       dockerfile: docker/Dockerfile
