@@ -1,5 +1,5 @@
 # The hosted project is selected by the dashboard integration.
-project_id = "jkstic-agro-advisory"
+project_id = "crop-sanse"
 
 [db.migrations]
 enabled = true

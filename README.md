@@ -1,6 +1,6 @@
-# JKSTIC Agro-Advisory
+# Crop Sanse
 
-JKSTIC Agro-Advisory helps growers screen leaf photos for possible crop diseases and browse guidance on cultivation, irrigation, fertilizers, organic farming, and equipment. The FastAPI application runs two PyTorch models on the CPU and provides a web interface, downloadable screening reports, and a staff review dashboard.
+Crop Sanse helps growers screen leaf photos for possible crop diseases and browse guidance on cultivation, irrigation, fertilizers, organic farming, and equipment. The FastAPI application runs two PyTorch models on the CPU and provides a web interface, downloadable screening reports, and a staff review dashboard.
 
 ## Quick start
 

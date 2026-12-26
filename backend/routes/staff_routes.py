@@ -16,7 +16,7 @@ from ml.class_names import readable_label
 
 staff_app = FastAPI(openapi_url=None, docs_url=None, redoc_url=None)
 templates = Jinja2Templates(directory=PROJECT_ROOT / "templates")
-COOKIE = "jkstic_staff"
+COOKIE = "crop_sanse_staff"
 HOME = "/staff/"
 BOARD = "/staff/dashboard"
 

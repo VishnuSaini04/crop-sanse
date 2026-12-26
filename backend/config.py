@@ -10,7 +10,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[1]
 
 class Settings(BaseModel):
     model_config = ConfigDict(hide_input_in_errors=True)
-    app_name: str = "JKSTIC Agro-Advisory API"
+    app_name: str = "Crop Sanse API"
     app_env: Literal["development", "production"] = "development"
     version: str = "0.1.0"
     model_path: Path = PROJECT_ROOT / "models/best_model.pth"

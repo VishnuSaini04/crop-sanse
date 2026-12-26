@@ -24,6 +24,9 @@ def test_single_application_and_models():
 def test_website_and_advisories_share_the_same_server():
     home = client.get('/')
     assert home.status_code == 200
+    assert '<title>Crop Sanse</title>' in home.text
+    assert 'Crop Sanse leaf screening report' in home.text
+    assert client.get('/openapi.json').json()['info']['title'] == 'Crop Sanse API'
     assert 'predictBtn' in home.text and "fetch('/predict'" in home.text
     assert client.get('/static/style.css').status_code == 200
     assert client.get('/classes').json()['classes'] == predictor.idx_to_class

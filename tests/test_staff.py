@@ -69,7 +69,7 @@ def test_demo_is_disposable_and_separate():
     assert "Tomato early blight" not in b.get(BOARD, params={"case": data["case"]}).text
     assert "No matching scans" in a.get(BOARD, params={"q": "tomato", "status": "pending"}).text
     assert "Tomato" in a.get(BOARD, params={"q": "tomato", "status": "corrected"}).text
-    original = a.cookies.get("jkstic_staff")
+    original = a.cookies.get("crop_sanse_staff")
     a.post("/staff/logout")
     assert service.lookup(original) is None
     assert a.get(BOARD, follow_redirects=False).status_code == 303
@@ -79,7 +79,7 @@ def test_demo_is_disposable_and_separate():
 def test_expiry():
     browser = client()
     browser.post("/staff/demo")
-    service.lookup(browser.cookies.get("jkstic_staff")).expires = monotonic() - 1
+    service.lookup(browser.cookies.get("crop_sanse_staff")).expires = monotonic() - 1
     assert browser.get(BOARD, follow_redirects=False).status_code == 303
 
 
@@ -139,4 +139,4 @@ def test_login_errors_do_not_echo_password(monkeypatch):
         monkeypatch.setattr(service.httpx, "request", lambda *a, **k: httpx.Response(code, text="private_value"))
         r = browser.post("/staff/login", data={"email": "test@example.org", "password": "private_value"})
         assert r.status_code == expected and "private_value" not in r.text
-        assert not browser.cookies.get("jkstic_staff")
+        assert not browser.cookies.get("crop_sanse_staff")

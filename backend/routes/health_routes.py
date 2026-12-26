@@ -10,7 +10,7 @@ router = APIRouter()
 def health():
     return {
         'status': 'ok',
-        'message': 'Plant Disease Detector is running',
+        'message': f'{settings.app_name} is running',
         'model_status': model_status,
         'storage_backend': settings.storage_backend,
         'version': settings.version,

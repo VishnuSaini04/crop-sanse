@@ -1,5 +1,5 @@
 services:
-  jkstic-app:
+  crop-sanse-app:
     build:
       context: .
       dockerfile: docker/Dockerfile

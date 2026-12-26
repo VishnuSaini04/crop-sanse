@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#fafbf6">
   <meta name="description" content="Check a leaf photo for possible disease signs and explore crop, irrigation, fertilizer and organic farming guides.">
-  <title>JKSTIC Agro Advisory</title>
+  <title>Crop Sanse</title>
   <link rel="icon" type="image/svg+xml" sizes="any" href="/static/sprig.svg">
   <link rel="stylesheet" href="/static/style.css">
   <style id="reportStyles">
@@ -59,13 +59,13 @@
 <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-{{ name }}"></use></svg>
 {%- endmacro %}
 {% macro brand() -%}
-<a href="#home" class="brand" aria-label="JKSTIC Agro Advisory home">
+<a href="#home" class="brand" aria-label="Crop Sanse home">
   <svg viewBox="0 0 48 48" aria-hidden="true">
     <circle cx="24" cy="10" r="6.6" fill="#e9a634"/>
     <path d="M3 8c13 1 22 8 22 22C11 29 4 21 3 8Z" fill="#70a64b"/>
     <path d="M45 8C31 10 25 17 25 31c10-2 19-10 20-23ZM3 25c10 0 18 5 21 10 5-6 12-10 21-10-3 12-12 18-21 20C14 43 6 36 3 25Z" fill="currentColor"/>
   </svg>
-  <span><strong>JKSTIC</strong> Agro Advisory</span>
+  <span><strong>Crop</strong> Sanse</span>
 </a>
 {%- endmacro %}
 {% set topics = [
@@ -201,7 +201,7 @@
 
     <section class="wash" id="about" aria-labelledby="aboutTitle">
       <div class="wrap block about-inner">
-        <h2 id="aboutTitle">About JKSTIC<br> Agro Advisory</h2>
+        <h2 id="aboutTitle">About Crop Sanse</h2>
         <div>
           <p>This project brings leaf screening and farming guides together for growers in Jammu and Kashmir. MobileNetV2 checks for a leaf, EfficientNet-B2 compares it with known crop labels, and Grad-CAM highlights areas that influenced the result.</p>
           <p>Model scores describe a visual match. Lighting, background and unfamiliar symptoms can lead to mistakes. Field performance and the treatment information still need expert review.</p>
@@ -364,7 +364,7 @@ function showPage() {
   const scanning = hash === '#detect';
   byId('landing').hidden = scanning;
   byId('detect').hidden = !scanning;
-  document.title = (scanning ? 'Leaf scanner | ' : '') + 'JKSTIC Agro Advisory';
+  document.title = (scanning ? 'Leaf scanner | ' : '') + 'Crop Sanse';
   markCurrent(hash);
   if (scanning) byId('detectTitle').focus({preventScroll:true});
   if (scanning || hash === '#home') window.scrollTo(0, 0);
@@ -793,7 +793,7 @@ function renderReport() {
       if (card.field_practice) notes += '<h3>Prevention and field care</h3><p>' + text(card.field_practice) + '</p>';
     }
     return `<article class="scan-sheet">
-      <div class="paper-head"><div class="paper-brand">${logo} JKSTIC Agro Advisory</div>
+      <div class="paper-head"><div class="paper-brand">${logo} Crop Sanse</div>
         <small>${matches.length > 1 ? 'Possible match ' + (i+1) + ' of ' + matches.length : 'AI screening'}</small>
       </div>
       <h1>Leaf screening report</h1>
@@ -849,11 +849,11 @@ byId('saveReport').onclick = () => {
     const html = `<!doctype html><html lang="en"><head><meta charset="utf-8">
       <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
       <meta name="viewport" content="width=device-width,initial-scale=1">
-      <title>JKSTIC leaf screening report</title><style>body{margin:0} ${byId('reportStyles').textContent}</style>
+      <title>Crop Sanse leaf screening report</title><style>body{margin:0} ${byId('reportStyles').textContent}</style>
       </head><body>${copy.innerHTML}</body></html>`;
     const url = URL.createObjectURL(new Blob([html], {type:'text/html;charset=utf-8'}));
     const link = document.createElement('a');
-    link.download = 'JKSTIC-scan-' + screening.prediction_id + '.html';
+    link.download = 'Crop-Sanse-scan-' + screening.prediction_id + '.html';
     link.href = url;
     link.click();
     setTimeout(() => URL.revokeObjectURL(url), 30000);
